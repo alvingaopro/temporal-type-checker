@@ -12,14 +12,14 @@ const (
 
 var (
 	// Command-line flags
-	pathFlag       = flag.String("path", "./...", "Path pattern to analyze (e.g., ./..., ./cosellv2/..., ./partner/aws)")
-	verboseFlag    = flag.Bool("v", false, "Enable verbose output")
-	formatFlag     = flag.String("format", "text", "Output format: text or json")
-	outputFlag     = flag.String("out", "", "Write output to file (default: stdout)")
-	failOnFlag     = flag.Bool("fail-on-error", false, "Exit with non-zero code if errors found")
-	strictFlag     = flag.Bool("strict", true, "Strict type checking (disable to allow Temporal-compatible pointer flexibility)")
-	versionFlag    = flag.Bool("version", false, "Print version and exit")
-	helpFlag       = flag.Bool("h", false, "Show help message")
+	pathFlag    = flag.String("path", "./...", "Path pattern to analyze (e.g., ./..., ./cosellv2/..., ./partner/aws)")
+	verboseFlag = flag.Bool("v", false, "Enable verbose output")
+	formatFlag  = flag.String("format", "text", "Output format: text or json")
+	outputFlag  = flag.String("out", "", "Write output to file (default: stdout)")
+	failOnFlag  = flag.Bool("fail-on-error", false, "Exit with non-zero code if errors found")
+	strictFlag  = flag.Bool("strict", true, "Strict type checking (disable to allow Temporal-compatible pointer flexibility)")
+	versionFlag = flag.Bool("version", false, "Print version and exit")
+	helpFlag    = flag.Bool("h", false, "Show help message")
 )
 
 func main() {
@@ -65,7 +65,11 @@ func run() error {
 		if err != nil {
 			return fmt.Errorf("failed to create output file: %w", err)
 		}
-		defer file.Close()
+		defer func() {
+			if cerr := file.Close(); cerr != nil && err == nil {
+				err = fmt.Errorf("failed to close output file: %w", cerr)
+			}
+		}()
 		output = file
 	}
 

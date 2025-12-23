@@ -34,19 +34,19 @@ type TypeWarning struct {
 
 // CallSite represents a Temporal workflow/activity call site with type information
 type CallSite struct {
-	File          string           // Source file path
-	Line          int              // Line number
-	Column        int              // Column position
-	Pattern       string           // "ExecuteActivity", "ExecuteLocalActivity", etc.
-	CallExpr      *ast.CallExpr    // The ExecuteActivity/ExecuteWorkflow call
-	GetCallExpr   *ast.CallExpr    // The Get() call if present
-	ActivityFunc  types.Object     // The activity/workflow function being called
-	Arguments     []ast.Expr       // Argument expressions
-	ArgumentTypes []types.Type     // Argument types
-	ResultVarType types.Type       // Type of result variable from Get(&result)
-	ContextArg    ast.Expr         // The context argument
-	Fset          *token.FileSet   // File set for position info
-	TypesInfo     *types.Info      // Type information from package
+	File          string         // Source file path
+	Line          int            // Line number
+	Column        int            // Column position
+	Pattern       string         // "ExecuteActivity", "ExecuteLocalActivity", etc.
+	CallExpr      *ast.CallExpr  // The ExecuteActivity/ExecuteWorkflow call
+	GetCallExpr   *ast.CallExpr  // The Get() call if present
+	ActivityFunc  types.Object   // The activity/workflow function being called
+	Arguments     []ast.Expr     // Argument expressions
+	ArgumentTypes []types.Type   // Argument types
+	ResultVarType types.Type     // Type of result variable from Get(&result)
+	ContextArg    ast.Expr       // The context argument
+	Fset          *token.FileSet // File set for position info
+	TypesInfo     *types.Info    // Type information from package
 }
 
 // HasGet returns true if this call site has a chained .Get() call

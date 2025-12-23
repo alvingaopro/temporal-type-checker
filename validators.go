@@ -3,7 +3,6 @@ package main
 import (
 	"fmt"
 	"go/types"
-	"strings"
 )
 
 // ValidateCallSite validates a Temporal call site and returns any type errors found
@@ -416,19 +415,6 @@ func generateResultFix(expected, actual types.Type) string {
 	}
 
 	return "Fix result variable type to match activity return type"
-}
-
-// typeShortName returns a shortened type name for display
-func typeShortName(t types.Type) string {
-	s := types.TypeString(t, func(p *types.Package) string {
-		// Use package name instead of full path
-		return p.Name()
-	})
-
-	// Shorten common long type names
-	s = strings.ReplaceAll(s, "github.com/sugerio/marketplace-service/", "")
-
-	return s
 }
 
 // abs returns the absolute value of an integer

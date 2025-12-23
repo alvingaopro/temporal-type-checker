@@ -78,7 +78,7 @@ func tryExtractTemporalCall(expr *ast.CallExpr, file *ast.File, pkg *types.Packa
 				// Only extract if the execute call is a Temporal pattern
 				pattern := identifyTemporalPattern(executeCall)
 				if pattern != "" {
-					return extractCallSiteWithGet(executeCall, expr, file, pkg, info, fset)
+					return extractCallSiteWithGet(executeCall, expr, pkg, info, fset)
 				}
 			}
 		}
@@ -93,7 +93,7 @@ func tryExtractTemporalCall(expr *ast.CallExpr, file *ast.File, pkg *types.Packa
 		// Check if this call is the receiver of a .Get() call
 		// We'll skip it here since it will be picked up by the .Get() case above
 		// This is a simplification - in a real implementation we might need to track parent nodes
-		return extractCallSiteWithoutGet(expr, pattern, file, pkg, info, fset)
+		return extractCallSiteWithoutGet(expr, pattern, pkg, info, fset)
 	}
 
 	return nil
@@ -136,7 +136,7 @@ func identifyTemporalPattern(call *ast.CallExpr) string {
 }
 
 // extractCallSiteWithGet extracts a call site with a chained .Get() call
-func extractCallSiteWithGet(executeCall *ast.CallExpr, getCall *ast.CallExpr, file *ast.File, pkg *types.Package, info *types.Info, fset *token.FileSet) *CallSite {
+func extractCallSiteWithGet(executeCall *ast.CallExpr, getCall *ast.CallExpr, pkg *types.Package, info *types.Info, fset *token.FileSet) *CallSite {
 	pattern := identifyTemporalPattern(executeCall)
 	if pattern == "" {
 		return nil
@@ -200,7 +200,7 @@ func extractCallSiteWithGet(executeCall *ast.CallExpr, getCall *ast.CallExpr, fi
 }
 
 // extractCallSiteWithoutGet extracts a call site without .Get() (fire-and-forget)
-func extractCallSiteWithoutGet(executeCall *ast.CallExpr, pattern string, file *ast.File, pkg *types.Package, info *types.Info, fset *token.FileSet) *CallSite {
+func extractCallSiteWithoutGet(executeCall *ast.CallExpr, pattern string, pkg *types.Package, info *types.Info, fset *token.FileSet) *CallSite {
 	// Extract arguments
 	var arguments []ast.Expr
 	var argumentTypes []types.Type
