@@ -1,0 +1,78 @@
+project_name: temporal-checker
+
+before:
+  hooks:
+    - go mod tidy
+    - go mod download
+
+builds:
+  - env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    ldflags:
+      - -s -w -X main.version={{.Version}}
+    main: .
+
+archives:
+  - format: tar.gz
+    name_template: >-
+      {{ .ProjectName }}_
+      {{- .Version }}_
+      {{- title .Os }}_
+      {{- if eq .Arch "amd64" }}x86_64
+      {{- else if eq .Arch "386" }}i386
+      {{- else }}{{ .Arch }}{{ end }}
+    format_overrides:
+      - goos: windows
+        format: zip
+
+checksum:
+  name_template: 'checksums.txt'
+
+snapshot:
+  name_template: "{{ incpatch .Version }}-next"
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - '^docs:'
+      - '^test:'
+      - '^chore:'
+      - '^ci:'
+
+release:
+  github:
+    owner: yourusername
+    name: temporal-checker
+  draft: false
+  prerelease: auto
+  name_template: "{{.ProjectName}} {{.Version}}"
+  header: |
+    ## Temporal Type Checker {{.Version}}
+
+    ### Installation
+
+    ```bash
+    go install github.com/yourusername/temporal-checker@{{.Version}}
+    ```
+
+    Or download the binary for your platform below.
+
+brews:
+  - name: temporal-checker
+    repository:
+      owner: yourusername
+      name: homebrew-tap
+    folder: Formula
+    homepage: https://github.com/yourusername/temporal-checker
+    description: Static type checker for Temporal workflow calls
+    license: MIT
+    install: |
+      bin.install "temporal-checker"
