@@ -1,8 +1,8 @@
 # Temporal Type Checker
 
-[![Go Report Card](https://goreportcard.com/badge/github.com/yourusername/temporal-checker)](https://goreportcard.com/report/github.com/yourusername/temporal-checker)
+[![Go Report Card](https://goreportcard.com/badge/github.com/alvingaopro/temporal-checker)](https://goreportcard.com/report/github.com/alvingaopro/temporal-checker)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Go Version](https://img.shields.io/github/go-mod/go-version/yourusername/temporal-checker)](https://golang.org/doc/devel/release.html)
+[![Go Version](https://img.shields.io/github/go-mod/go-version/alvingaopro/temporal-checker)](https://golang.org/doc/devel/release.html)
 
 A static analysis tool for [Temporal](https://temporal.io) workflows that detects type mismatches in activity and workflow calls before they cause runtime errors.
 
@@ -29,13 +29,13 @@ Temporal workflows use dynamic invocation and serialization, which can hide type
 ### Using `go install`
 
 ```bash
-go install github.com/yourusername/temporal-checker@latest
+go install github.com/alvingaopro/temporal-checker@latest
 ```
 
 ### From source
 
 ```bash
-git clone https://github.com/yourusername/temporal-checker.git
+git clone https://github.com/alvingaopro/temporal-checker.git
 cd temporal-checker
 go build -o temporal-checker
 ```
@@ -43,7 +43,7 @@ go build -o temporal-checker
 ### Using Docker
 
 ```bash
-docker run --rm -v $(pwd):/app ghcr.io/yourusername/temporal-checker:latest
+docker run --rm -v $(pwd):/app ghcr.io/alvingaopro/temporal-checker:latest
 ```
 
 ## Quick Start
@@ -170,7 +170,7 @@ jobs:
           go-version: '1.21'
 
       - name: Install temporal-checker
-        run: go install github.com/yourusername/temporal-checker@latest
+        run: go install github.com/alvingaopro/temporal-checker@latest
 
       - name: Run type checker
         run: temporal-checker -format=json -fail-on-error
@@ -305,9 +305,9 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## Support
 
-- 🐛 [Report a bug](https://github.com/yourusername/temporal-checker/issues)
-- 💡 [Request a feature](https://github.com/yourusername/temporal-checker/issues)
-- 💬 [Ask a question](https://github.com/yourusername/temporal-checker/discussions)
+- 🐛 [Report a bug](https://github.com/alvingaopro/temporal-checker/issues)
+- 💡 [Request a feature](https://github.com/alvingaopro/temporal-checker/issues)
+- 💬 [Ask a question](https://github.com/alvingaopro/temporal-checker/discussions)
 
 ## Changelog
 

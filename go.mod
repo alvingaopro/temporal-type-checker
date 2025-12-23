@@ -1,4 +1,4 @@
-module github.com/yourusername/temporal-checker
+module github.com/alvingaopro/temporal-checker
 
 go 1.22.0
 
